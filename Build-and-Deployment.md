@@ -68,7 +68,15 @@ Creates a new unpublished theme on Shopify. This is the safest option for testin
 
 This file configures your Shopify CLI environments. **This file is gitignored** to protect your store credentials.
 
-**Example configuration:**
+**Example configuration (auto-create mode):**
+
+```toml
+[environments.development]
+store = "your-store-name"
+# No theme ID - Shopify CLI creates development theme automatically
+```
+
+**Example configuration (with specific theme IDs):**
 
 ```toml
 [environments.development]
@@ -86,7 +94,17 @@ theme = "111222333"  # Your production theme ID
 ignore = ["templates/*", "config/*"]
 ```
 
-**Getting theme IDs:**
+**Setup Options:**
+
+The `npm run setup` wizard offers three ways to configure your development environment:
+
+1. **Auto-create** (recommended): Omits theme ID, letting Shopify CLI automatically create a development theme
+2. **Use existing**: Adds a specific theme ID from your store
+3. **Create new**: Creates a new unpublished theme and adds its ID
+
+For detailed information about these options, see [Getting Started](Getting-Started#understanding-setup-paths).
+
+**Getting theme IDs manually:**
 
 You can find theme IDs by running:
 

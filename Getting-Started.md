@@ -31,7 +31,11 @@ npm run setup
 
 The interactive setup wizard will:
 - Install dependencies automatically
-- Connect to your Shopify store and fetch available themes
+- Connect to your Shopify store
+- Guide you through three setup options:
+  - **Auto-create** (recommended): Let Shopify CLI automatically create a development theme
+  - **Use existing**: Select from themes already on your store
+  - **Create new**: Create a permanent unpublished theme with a custom name
 - Generate your `shopify.theme.toml` configuration
 - Run an initial build to create the assets
 
@@ -50,6 +54,99 @@ When Vite starts, visit `https://127.0.0.1:3000` in your browser:
 - Once accepted, navigate to `http://127.0.0.1:9292` to see your theme preview
 
 **That's it!** Your theme is now running and ready for development.
+
+---
+
+## Understanding Setup Paths
+
+The setup wizard offers three ways to configure your development theme, depending on your needs:
+
+### Auto-create Development Theme (Recommended for New Users)
+
+**What it does:**
+- Creates a minimal `shopify.theme.toml` with only your store name
+- Shopify CLI automatically creates a temporary development theme when you run `npm run dev`
+- No manual theme selection or configuration required
+
+**Best for:**
+- First-time setup
+- Quick starts when you don't have an existing development theme
+- Solo developers who want the simplest workflow
+
+**Important Notes:**
+- Development themes are temporary and deleted when you run `shopify auth logout`
+- Each authenticated session gets its own development theme
+- Perfect for getting started quickly without worrying about theme IDs
+
+**Example `shopify.theme.toml` (auto-create mode):**
+```toml
+[environments.development]
+store = "your-store-name"
+# No theme ID - Shopify CLI creates one automatically
+```
+
+### Use Existing Theme
+
+**What it does:**
+- Fetches all themes from your store
+- Lets you select an existing theme (development, unpublished, or live)
+- Adds the theme ID to your `shopify.theme.toml`
+
+**Best for:**
+- Teams working on the same development theme
+- When you already have a development theme set up
+- Switching between multiple theme projects
+- Working with an existing unpublished theme
+
+**Important Notes:**
+- Choose carefully—selecting a live theme requires extra confirmation to prevent accidental overwrites
+- Development themes created by other team members will appear in the list
+- You can select any unpublished theme for safe development
+
+**Example `shopify.theme.toml` (existing theme):**
+```toml
+[environments.development]
+store = "your-store-name"
+theme = "123456789"  # ID of selected theme
+```
+
+### Create New Unpublished Theme
+
+**What it does:**
+- Prompts for a custom theme name (e.g., "VAST Development", "Feature Branch Alpha")
+- Builds your theme assets
+- Pushes to Shopify and creates a new unpublished theme
+- Adds the theme ID to your `shopify.theme.toml`
+
+**Best for:**
+- Long-term development themes that persist after logout
+- Creating named themes for specific features or branches
+- Permanent staging environments
+- When you want full control over theme naming
+
+**Important Notes:**
+- This option runs a full build and push, which may take a minute on first setup
+- The theme persists on your store even after `shopify auth logout`
+- Great for feature branch workflows where each branch gets its own theme
+- If creation fails, you can fall back to auto-create mode
+
+**Example `shopify.theme.toml` (created theme):**
+```toml
+[environments.development]
+store = "your-store-name"
+theme = "987654321"  # ID of newly created theme
+```
+
+### Which Path Should I Choose?
+
+| Situation | Recommended Path | Why |
+|-----------|------------------|-----|
+| First time installing VAST | **Auto-create** | Simplest setup, no theme ID needed |
+| Solo developer, quick start | **Auto-create** | Minimal configuration, automatic management |
+| Team development | **Use existing** | Share the same development theme across team |
+| Feature branch workflow | **Create new** | Each branch gets its own named theme |
+| Need theme to persist after logout | **Create new** | Permanent unpublished themes stay on store |
+| Already have a dev theme | **Use existing** | Continue using your existing setup |
 
 ---
 
