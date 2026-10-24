@@ -6,7 +6,7 @@ Complete guide to installing and setting up VAST for development.
 
 Before you begin, ensure you have:
 
-- **[Node.js](https://nodejs.org/)** v20 or higher
+- **[Node.js](https://nodejs.org/)** v22.12 or higher
 - **[Shopify CLI](https://shopify.dev/docs/themes/tools/cli)** installed globally
 - **A Shopify development store** (you can create one from your Partners account)
 
